@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in to Instagram</title>
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    /* ========== LAYOUT: FULL VIEWPORT SPLIT ========== */
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* ========== LEFT PANEL: VISUALS (~55% width on desktop) ========== */
+    .left-panel {
+      flex: 0 0 55%;
+      background: #0b0b0b;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+    }
+
+    /* Header: logo + wordmark top-left */
+    .left-header {
+      position: absolute;
+      top: 48px;
+      left: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Headline: centered on left */
+    .headline {
+      text-align: center;
+      max-width: 420px;
+      margin: 0 0 40px 0;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .headline .gradient {
+      background: linear-gradient(90deg, #e1306c 0%, #f56040 50%, #f77737 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Photo cards container: overlapping, tilted */
+    .cards-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      position: absolute;
+      width: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      animation: cardFloat 8s ease-in-out infinite;
+    }
+    .card:nth-child(1) { left: 50%; top: 50%; transform: translate(-75%, -50%) rotate(-8deg); z-index: 1; animation-delay: 0s; }
+    .card:nth-child(2) { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(2deg); z-index: 2; animation-delay: -2s; }
+    .card:nth-child(3) { left: 50%; top: 50%; transform: translate(-25%, -50%) rotate(6deg); z-index: 3; animation-delay: -4s; }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translate(-75%, -50%) rotate(-8deg) scale(1); }
+      50% { transform: translate(-75%, -52%) rotate(-8deg) scale(1.02); }
+    }
+    .card:nth-child(2) { animation-name: cardFloat2; }
+    @keyframes cardFloat2 {
+      0%, 100% { transform: translate(-50%, -50%) rotate(2deg) scale(1); }
+      50% { transform: translate(-50%, -48%) rotate(2deg) scale(1.02); }
+    }
+    .card:nth-child(3) { animation-name: cardFloat3; }
+    @keyframes cardFloat3 {
+      0%, 100% { transform: translate(-25%, -50%) rotate(6deg) scale(1); }
+      50% { transform: translate(-25%, -52%) rotate(6deg) scale(1.02); }
+    }
+
+    .card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.15);
+    }
+    .card-sticker {
+      position: absolute;
+      font-size: 24px;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    }
+    .card-1 .card-sticker { bottom: 12px; left: 12px; }
+    .card-2 .card-sticker { top: 8px; right: 12px; }
+    .card-3 .card-sticker { bottom: 12px; right: 12px; font-size: 18px; }
+
+    /* ========== RIGHT PANEL: LOGIN FORM (~45%) ========== */
+    .right-panel {
+      flex: 0 0 45%;
+      background: #0f0f0f;
+      border-left: 1px solid #262626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 350px;
+    }
+
+    /* Form card: dark, rounded, subtle shadow */
+    .form-card {
+      background: #1e1e1e;
+      border: 1px solid #363636;
+      border-radius: 12px;
+      padding: 32px 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+      margin: 0 0 24px 0;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      padding-right: 44px; /* space for eye */
+      font-size: 16px;
+      color: #fff;
+      background: #262626;
+      border: 1px solid #363636;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-group:first-of-type .form-input { padding-right: 14px; } /* username: no eye */
+    .form-input::placeholder {
+      color: #737373;
+    }
+    .form-input:focus {
+      border-color: #525252;
+    }
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #737373;
+      cursor: pointer;
+      padding: 4px;
+      font-size: 14px;
+    }
+    .toggle-pw:hover {
+      color: #fff;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: #0095f6;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-login:hover:not(:disabled) {
+      background: #1877f2;
+    }
+    .btn-login:disabled {
+      background: rgba(0, 149, 246, 0.5);
+      color: rgba(255,255,255,0.7);
+      cursor: not-allowed;
+    }
+
+    .link-forgot {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #0095f6;
+      text-decoration: none;
+    }
+    .link-forgot:hover {
+      text-decoration: underline;
+    }
+
+    /* OR divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #363636;
+    }
+    .divider span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #737373;
+      text-transform: uppercase;
+    }
+
+    .btn-fb {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: #385898;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-fb:hover {
+      background: #2d4a7c;
+    }
+    .btn-fb .fb-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .btn-create {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #0095f6;
+      background: transparent;
+      border: 1px solid #363636;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-create:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .meta-text {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #737373;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0b0b0b;
+      border-top: 1px solid #262626;
+      padding: 24px 48px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+    }
+    .footer-links a {
+      color: #737373;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 12px;
+      color: #737373;
+    }
+    .footer-meta select {
+      background: transparent;
+      border: none;
+      color: #737373;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .footer-meta select:focus {
+      outline: none;
+    }
+
+    /* ========== INSTAGRAM LOGO SVG (camera + gradient) ========== */
+    .logo-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ========== RESPONSIVE: MOBILE ========== */
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+      }
+      .left-panel {
+        flex: 0 0 auto;
+        min-height: 280px;
+        padding: 24px 20px;
+      }
+      .left-header {
+        top: 24px;
+        left: 24px;
+      }
+      .headline {
+        font-size: 26px;
+        margin-bottom: 24px;
+      }
+      .cards-wrap {
+        display: none; /* Hide cards on small screens for cleaner look */
+      }
+      .right-panel {
+        flex: 1;
+        border-left: none;
+        border-top: 1px solid #262626;
+      }
+      .footer {
+        padding: 20px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- ========== LEFT: LOGO, HEADLINE, PHOTO CARDS ========== -->
+    <main class="main">
+      <section class="left-panel" aria-label="Promotional">
+        <header class="left-header">
+          <!-- Instagram camera logo (gradient) -->
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f09433"/>
+                  <stop offset="25%" stop-color="#e6683c"/>
+                  <stop offset="50%" stop-color="#dc2743"/>
+                  <stop offset="75%" stop-color="#cc2366"/>
+                  <stop offset="100%" stop-color="#bc1888"/>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="22" height="22" rx="5" stroke="url(#igGrad)" stroke-width="2" fill="none"/>
+              <circle cx="12" cy="12" r="5" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="12" cy="12" r="1.5" fill="white"/>
+              <circle cx="18" cy="6" r="1.2" fill="white"/>
+            </svg>
+          </div>
+          <span class="logo-text">Instagram</span>
+        </header>
+
+        <h2 class="headline">
+          See everyday moments from your <span class="gradient">close friends.</span>
+        </h2>
+
+        <!-- Overlapping photo cards (placeholder images) -->
+        <div class="cards-wrap">
+          <div class="card card-1">
+            <img class="card-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop" alt="">
+            <div class="card-bar"></div>
+            <span class="card-sticker" aria-hidden="true">❤️</span>
+          </div>
+          <div class="card card-2">
+            <img class="card-img" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=500&fit=crop" alt="">
+            <div class="card-bar"></div>
+            <span class="card-sticker" aria-hidden="true">⭐</span>
+          </div>
+          <div class="card card-3">
+            <img class="card-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop" alt="">
+            <div class="card-bar"></div>
+            <span class="card-sticker" aria-hidden="true">✓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== RIGHT: LOGIN FORM ========== -->
+      <section class="right-panel" aria-label="Login">
+        <div class="form-container">
+          <div class="form-card">
+            <h1 class="form-title">Log in to Instagram</h1>
+
+            <form id="loginForm" action="#" method="post" novalidate>
+              <div class="form-group">
+                <input type="text" class="form-input" name="username" placeholder="Mobile number, username or email" autocomplete="username" required>
+              </div>
+              <div class="form-group">
+                <div class="input-wrap">
+                  <input type="password" class="form-input" name="password" id="password" placeholder="Password" autocomplete="current-password" required>
+                  <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <button type="submit" class="btn-login" id="btnLogin" disabled>Log in</button>
+            </form>
+
+            <a href="#" class="link-forgot">Forgotten password?</a>
+
+            <div class="divider"><span>or</span></div>
+
+            <button type="button" class="btn-fb">
+              <span class="fb-icon">f</span>
+              Log in with Facebook
+            </button>
+
+            <button type="button" class="btn-create">Create new account</button>
+          </div>
+
+          <p class="meta-text">∞ Meta</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER: LINKS + LANGUAGE + COPYRIGHT ========== -->
+    <footer class="footer" role="contentinfo">
+      <nav class="footer-links">
+        <a href="#">Meta</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Jobs</a>
+        <a href="#">Help</a>
+        <a href="#">API</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Locations</a>
+        <a href="#">Instagram Lite</a>
+        <a href="#">Meta AI</a>
+        <a href="#">Threads</a>
+        <a href="#">Contact uploading and non-users</a>
+        <a href="#">Meta Verified</a>
+      </nav>
+      <div class="footer-meta">
+        <label for="lang">
+          <select id="lang" name="lang" aria-label="Language">
+            <option value="en-gb">English (UK)</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+        <span>·</span>
+        <span>© 2026 Instagram from Meta</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      var form = document.getElementById('loginForm');
+      var username = form.querySelector('input[name="username"]');
+      var password = document.getElementById('password');
+      var btnLogin = document.getElementById('btnLogin');
+      var togglePw = document.getElementById('togglePw');
+
+      function updateButton() {
+        btnLogin.disabled = !(username.value.trim() && password.value);
+      }
+      username.addEventListener('input', updateButton);
+      password.addEventListener('input', updateButton);
+
+      if (togglePw) {
+        togglePw.addEventListener('click', function() {
+          var isPw = password.type === 'password';
+          password.type = isPw ? 'text' : 'password';
+          togglePw.textContent = isPw ? 'Hide' : 'Show';
+          togglePw.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        });
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+      });
+    })();
+  </script>
+</body>
+</html>

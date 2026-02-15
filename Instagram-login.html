@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in to Instagram</title>
+  <link rel="stylesheet" href="instagram.css">
+</head>
+<body>
+  <div class="ig-page">
+    <div class="ig-layout">
+      <!-- Left panel: logo, headline, image (same as instagram.com) -->
+      <section class="ig-left" aria-label="Promotional">
+        <div class="ig-left-inner">
+          <img src="img/logo.png" alt="Instagram" class="ig-logo" width="32" height="32">
+          <p class="ig-headline">See everyday moments from your <span class="ig-gradient">close friends</span>.</p>
+          <img src="img/reN9rvYdLTB.png" alt="" class="ig-left-img">
+        </div>
+      </section>
+      <!-- Right panel: form (same as instagram.com) -->
+      <section class="ig-right" aria-label="Login form">
+        <div class="ig-form-wrap">
+          <div class="ig-form-card">
+            <h1 class="ig-title">Log in to Instagram</h1>
+            <form class="ig-form" id="login_form" method="post" action="#" novalidate>
+              <input type="text" class="ig-input" name="username" placeholder="Mobile number, username or email address" autocomplete="username" required>
+              <input type="password" class="ig-input" name="password" placeholder="Password" autocomplete="current-password" required>
+              <button type="submit" class="ig-btn ig-btn-primary" disabled>Log in</button>
+            </form>
+            <a href="#" class="ig-link">Forgotten password?</a>
+            <div class="ig-divider"><span>or</span></div>
+            <button type="button" class="ig-btn ig-btn-fb">Log in with Facebook</button>
+            <a href="#" class="ig-btn ig-btn-outline" style="display:block;text-align:center;text-decoration:none;line-height:2.5;">Create new account</a>
+          </div>
+          <p class="ig-meta">∞ Meta</p>
+        </div>
+      </section>
+    </div>
+    <footer class="ig-footer" role="contentinfo">
+      <nav class="ig-footer-links">
+        <a href="#">Meta</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Jobs</a>
+        <a href="#">Help</a>
+        <a href="#">API</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Locations</a>
+        <a href="#">Instagram Lite</a>
+        <a href="#">Meta AI</a>
+        <a href="#">Threads</a>
+        <a href="#">Contact uploading and non-users</a>
+        <a href="#">Meta Verified</a>
+      </nav>
+      <div class="ig-footer-copy">English (UK) · © 2026 Instagram from Meta</div>
+    </footer>
+  </div>
+  <script>
+    (function() {
+      var form = document.getElementById('login_form');
+      var username = form.querySelector('input[name="username"]');
+      var password = form.querySelector('input[name="password"]');
+      var btn = form.querySelector('button[type="submit"]');
+      function check() {
+        btn.disabled = !(username.value.trim() && password.value);
+      }
+      username.addEventListener('input', check);
+      password.addEventListener('input', check);
+      form.addEventListener('submit', function(e) { e.preventDefault(); });
+    })();
+  </script>
+</body>
+</html>

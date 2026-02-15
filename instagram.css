@@ -1,0 +1,322 @@
+/* instagram.css - Make Instagram login HTML look exactly like instagram.com */
+/* Link this file in your Instagram.html: <link rel="stylesheet" href="instagram.css"> */
+
+/* Reset / base for Instagram dark theme */
+html.__fb-dark-mode,
+html._9dls,
+html {
+  background: #000 !important;
+  color: #f1f4f7;
+}
+
+body {
+  margin: 0;
+  background: #000 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  min-height: 100vh;
+}
+
+/* Main app container */
+#mount_0_0_nh,
+#mount_0_0_nh > div {
+  min-height: 100vh;
+  background: #000 !important;
+}
+
+/* Root layout: two columns on large screens */
+.x9f619.x1n2onr6.x1ja2u2z {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #000 !important;
+}
+
+.x78zum5.xdt5ytf.x1n2onr6.x1ja2u2z {
+  display: flex !important;
+  flex: 1;
+  min-height: calc(100vh - 100px);
+}
+
+.x78zum5.xdt5ytf.x1n2onr6.xat3117.xxzkxad {
+  display: flex !important;
+  flex: 1;
+  width: 100%;
+}
+
+/* Left panel - ~60% width on desktop */
+.x78zum5.xdt5ytf.x1t2pt76.x1n2onr6.x1ja2u2z.x10cihs4 {
+  display: flex !important;
+  flex: 1;
+  width: 60%;
+  max-width: 60%;
+}
+
+.x78zum5.xdt5ytf.x1t2pt76.x1n2onr6.x1ja2u2z.x10cihs4 > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  padding: 48px 32px;
+  box-sizing: border-box;
+}
+
+/* Left: logo + headline row */
+.x9f619.x1n2onr6.x1ja2u2z.x78zum5.xdt5ytf.x1iyjqo2.x2lwn1j.xl56j7k {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Instagram gradient camera logo */
+.x1tfhste.xtssl2i svg {
+  width: 32px !important;
+  height: 32px !important;
+  flex-shrink: 0;
+}
+
+/* Headline: "See everyday moments from your close friends." */
+.xr4gsrn.xa83c8o.x3oym20.x1i84rja.x155cy4d.x1ap80js.xtssl2i.xycev2y.x1dpbwe7 {
+  text-align: center !important;
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #fff !important;
+  margin-top: 24px;
+}
+
+/* "close friends" gradient text */
+.xg7jpbn.x1ta4xzc.x1c3f6yh {
+  background: linear-gradient(90deg, #ff8008 0%, #e6484a 50%, #e6007a 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+}
+
+/* Left panel image (phone mockup) */
+.x15mokao.x1ga7v0g.x16uus16.xbiv7yw.x3j1f2j.xqb9ast.x1htk8sl.x19kjcj4.x1bcv9lm.x14v7lna.xtuz4j8 {
+  max-width: 100% !important;
+  height: auto !important;
+  margin-top: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* Right panel - form */
+.x9f619.x1n2onr6.x1ja2u2z.x78zum5.xdt5ytf.xeuugli.x1r8uery.x1iyjqo2.xs83m0k.x14nfmen.x21rrya.xfo62xy {
+  display: flex !important;
+  flex: 1;
+  width: 40%;
+  max-width: 40%;
+  align-items: center !important;
+  justify-content: center !important;
+  border-left: 1px solid #363636 !important;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.x9f619.x1n2onr6.x1ja2u2z.x78zum5.xdt5ytf.x2lah0s.x2bj2ny.xic84rp.x12fhftt.x18q7qi4.xvr7zsw {
+  width: 100%;
+  max-width: 350px;
+}
+
+/* Form card */
+.x1n2onr6.x1ja2u2z.x9f619.x78zum5.xdt5ytf.x193iq5w.x1l7klhg.x1iyjqo2.xs83m0k.x2lwn1j {
+  background: #121212 !important;
+  border: 1px solid #363636 !important;
+  border-radius: 16px !important;
+  padding: 32px !important;
+  box-sizing: border-box;
+}
+
+/* "Log in to Instagram" title */
+.x9f619.x1n2onr6.x1ja2u2z.x78zum5.xdt5ytf.x2lah0s.x193iq5w.x6s0dn4.xozqiw3.x1q0g3np.xyri2b.x1c1uobl.x18d9i69.xyamay9.x1ws5yxj.xw01apr span {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* Form inputs container */
+.xgg1l89.x1cg5xbb.x8y9jov.xnh2hec {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Input fields */
+.xjhjgkd .x1i10hfl,
+input[type="text"],
+input[type="password"],
+input[name="email"],
+input[name="pass"] {
+  background: #262626 !important;
+  border: 1px solid #363636 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  padding: 12px 12px 12px 16px !important;
+  font-size: 0.9375rem !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+input::placeholder {
+  color: #737373 !important;
+}
+
+input:focus {
+  outline: none !important;
+  border-color: #525252 !important;
+}
+
+/* Floating labels - hide when using placeholder look */
+.xjhjgkd label {
+  color: #737373 !important;
+  font-size: 0.9375rem !important;
+}
+
+/* Log in button */
+.x3nfvp2.x1n2onr6.xh8yej3 [role="button"] div:first-child .x1lliihq span {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.x3nfvp2.x1n2onr6.xh8yej3 [aria-disabled="true"][role="button"] {
+  background: rgba(0, 149, 246, 0.4) !important;
+  cursor: not-allowed !important;
+  border-radius: 8px !important;
+}
+
+.x3nfvp2.x1n2onr6.xh8yej3 [role="button"]:not([aria-disabled="true"]) {
+  background: #0095f6 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+}
+
+/* Forgotten password link */
+.a[href*="password/reset"] {
+  color: #0095f6 !important;
+  font-size: 0.875rem !important;
+  text-decoration: none !important;
+}
+
+.a[href*="password/reset"]:hover {
+  text-decoration: underline !important;
+}
+
+/* Log in with Facebook button */
+.x13zrc24 .x3nfvp2 [role="button"]:has(svg) {
+  background: #385898 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+}
+
+/* Create new account link */
+.a[aria-label="Create new account"] {
+  border: 1px solid #0095f6 !important;
+  color: #0095f6 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  text-align: center !important;
+}
+
+/* Meta logo at bottom of form */
+svg[aria-label="Meta logo"] {
+  color: #737373 !important;
+  fill: #737373 !important;
+}
+
+svg[aria-label="Meta logo"] path {
+  fill: #737373 !important;
+}
+
+/* Footer */
+footer[role="contentinfo"],
+.x1qjc9v5.x9f619.x78zum5.xdt5ytf.x2lah0s.xk390pu {
+  background: #000 !important;
+  border-top: 1px solid #363636 !important;
+  padding: 24px 16px !important;
+}
+
+footer a,
+footer span {
+  color: #a8a8a8 !important;
+  font-size: 12px !important;
+}
+
+footer a:hover {
+  text-decoration: underline !important;
+}
+
+/* Horizontal rule above footer */
+.xh8yej3 hr {
+  border: none !important;
+  border-top: 1px solid #363636 !important;
+  margin: 0 !important;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 935px) {
+  .x78zum5.xdt5ytf.x1n2onr6.xat3117.xxzkxad {
+    flex-direction: column !important;
+  }
+
+  .x78zum5.xdt5ytf.x1t2pt76.x1n2onr6.x1ja2u2z.x10cihs4 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    padding: 24px 16px !important;
+  }
+
+  .x9f619.x1n2onr6.x1ja2u2z.x78zum5.xdt5ytf.xeuugli.x1r8uery.x1iyjqo2.xs83m0k.x14nfmen.x21rrya.xfo62xy {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid #363636 !important;
+  }
+
+  .ig-layout { flex-direction: column !important; }
+  .ig-left { width: 100% !important; max-width: 100% !important; }
+  .ig-right { width: 100% !important; max-width: 100% !important; border-left: none !important; border-top: 1px solid #363636 !important; }
+}
+
+/* ========== Clean HTML version (same look, use with Instagram-login.html) ========== */
+.ig-page { display: flex; flex-direction: column; min-height: 100vh; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.ig-layout { display: flex; flex: 1; min-height: calc(100vh - 100px); }
+.ig-left { display: flex; flex: 1; width: 60%; align-items: center; justify-content: center; padding: 48px 32px; box-sizing: border-box; }
+.ig-left-inner { max-width: 420px; width: 100%; text-align: center; }
+.ig-logo { width: 32px; height: 32px; display: block; margin-bottom: 24px; }
+.ig-headline { font-size: 1.6rem; font-weight: 600; line-height: 1.25; color: #fff; margin: 0; }
+.ig-headline .ig-gradient { background: linear-gradient(90deg, #ff8008 0%, #e6484a 50%, #e6007a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; }
+.ig-left-img { max-width: 100%; height: auto; margin-top: 24px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.ig-right { display: flex; flex: 1; width: 40%; align-items: center; justify-content: center; border-left: 1px solid #363636; padding: 24px; box-sizing: border-box; }
+.ig-form-wrap { width: 100%; max-width: 350px; }
+.ig-form-card { background: #121212; border: 1px solid #363636; border-radius: 16px; padding: 32px; box-sizing: border-box; }
+.ig-title { font-size: 1.25rem; font-weight: 600; color: #fff; text-align: center; margin: 0 0 24px 0; }
+.ig-form .ig-input { width: 100%; box-sizing: border-box; background: #262626; border: 1px solid #363636; border-radius: 8px; color: #fff; padding: 12px 16px; font-size: 0.9375rem; margin-bottom: 8px; }
+.ig-form .ig-input::placeholder { color: #737373; }
+.ig-form .ig-input:focus { outline: none; border-color: #525252; }
+.ig-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 0.9375rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+.ig-btn-primary { background: #0095f6; color: #fff; }
+.ig-btn-primary:hover:not(:disabled) { background: #1877f2; }
+.ig-btn-primary:disabled { background: rgba(0,149,246,0.4); color: rgba(255,255,255,0.8); cursor: not-allowed; }
+.ig-link { color: #0095f6; font-size: 0.875rem; text-decoration: none; display: block; text-align: center; margin-top: 12px; }
+.ig-link:hover { text-decoration: underline; }
+.ig-divider { display: flex; align-items: center; gap: 16px; margin: 20px 0; }
+.ig-divider::before, .ig-divider::after { content: ""; flex: 1; height: 1px; background: #363636; }
+.ig-divider span { font-size: 0.75rem; font-weight: 600; color: #737373; text-transform: uppercase; }
+.ig-btn-fb { background: #385898; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ig-btn-fb:hover { background: #2d4a7c; }
+.ig-btn-outline { background: transparent; border: 1px solid #0095f6; color: #0095f6; margin-top: 12px; }
+.ig-btn-outline:hover { background: rgba(0,149,246,0.1); }
+.ig-meta { text-align: center; color: #737373; font-size: 0.875rem; margin-top: 24px; }
+.ig-footer { border-top: 1px solid #363636; padding: 24px 16px; background: #000; text-align: center; }
+.ig-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-bottom: 12px; }
+.ig-footer-links a { color: #a8a8a8; font-size: 12px; text-decoration: none; }
+.ig-footer-links a:hover { text-decoration: underline; }
+.ig-footer-copy { color: #737373; font-size: 12px; }
+@media (max-width: 935px) { .ig-left { padding: 24px 16px; } .ig-right { padding: 24px 16px; } }

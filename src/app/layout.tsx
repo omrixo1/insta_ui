@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Log in to Instagram",
+  title: "vote for me",
   description: "Instagram login",
 };
 
